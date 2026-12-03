@@ -1,0 +1,17 @@
+; A separate owner-only Meta endpoint. Read sees the volatile writer inode.
+; ConfigureRefused means no publication. A lost reply is not a refusal.
+Signal
+[]
+[ Configure.Set
+  MatchedExchangeBudget ]
+[ Configured.Set
+  MatchedExchangeBudgetObserved.MatchedExchangeMilliseconds
+  ConfigureRefused.ConfigureRefusal
+  Unavailable
+  InvalidRequest ]
+[ MatchedExchangeMilliseconds.Integer
+  Set.[ MatchedExchangeBudget.MatchedExchangeMilliseconds ]
+  ConfigureRefusal.[ InvalidBudget
+                     NativeLimit
+                     PublishFailed
+                     Unavailable ] ]
