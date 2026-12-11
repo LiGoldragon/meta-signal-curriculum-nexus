@@ -1,5 +1,21 @@
 # Upgrades
 
+## 0.3.0: generated meta greeting
+
+The foundation is Signal 16.0.0 (f8483cd) and codec 0.41.0 (f95ddde)
+with Protos e1d7e966. Translation takes translator-contract 0.4.0
+from 2d7f0e5 and its caller type from translator 0.13.0 at ec49803.
+
+Ethos Zero 41 emits `DIGEST` and the `signal::Contracted` implementation
+for `Input`. This contract imports no namespaces. Its generated digest
+replaces the greeting derived directly from the source text; `ETHOS` still
+exposes that text.
+
+`Configure`, `Observe` and their replies keep their shapes. A 0.2.1 peer
+does not match the 0.3.0 greeting. Use the meta contract at both ends of
+the Curriculum 0.4.4 meta socket; `curriculum-meta` reaches that socket
+through the matched translator.
+
 ## 0.2.1 — dependency revision
 
 The meta contract takes its translation traits from translator
