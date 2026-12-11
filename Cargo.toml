@@ -1,29 +1,30 @@
 [package]
 name = "meta-signal-curriculum-nexus"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/LiGoldragon/meta-signal-curriculum-nexus"
-description = "Owner-only Curriculum Meta Signal contract and client."
+description = "Owner-only Curriculum Meta Signal contract."
 publish = false
 build = "build.rs"
 
 [features]
 default = []
-datom = ["dep:datom-codec", "dep:protos"]
+datom = ["dep:datom-codec", "dep:protos", "signal/datom"]
+# The translator carries the contract's calls through the shared adapter.
+translating = ["dep:translator-contract", "dep:shared-translator"]
 
 [dependencies]
-datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "09a0526", optional = true }
-protos = { git = "https://github.com/LiGoldragon/protos", rev = "c93b598", optional = true }
+signal = { git = "https://github.com/LiGoldragon/signal", rev = "5864ab82392be20e01708a01c92c2e3638c49461" }
+datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "740e59ca7f30ab6faa675537d896fb9a38f46d1c", features = ["rkyv"], optional = true }
+protos = { git = "https://github.com/LiGoldragon/protos", rev = "e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3", features = ["rkyv"], optional = true }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
-# Supply the optional edges used by the shared Build Base feature set.
-mio = "1"
-tokio = { version = "1", features = ["net", "io-util", "time", "signal", "macros", "tracing"] }
-tracing = "0.1"
+translator-contract = { git = "https://github.com/LiGoldragon/translator", rev = "08f3f45b7ef51dc00270a028387ce01cc609e8c0", default-features = false, optional = true }
+shared-translator = { package = "translator", git = "https://github.com/LiGoldragon/translator", rev = "834a40c484ebb35977ccfcac282afa8b8013a536", default-features = false, optional = true }
 
 [build-dependencies]
-ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "970459d" }
+ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "e6081fccf52a60b8facd8f66b79f733f5e093689" }
 
 [lints.rust]
 unsafe_code = "forbid"

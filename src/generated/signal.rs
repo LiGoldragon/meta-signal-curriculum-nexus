@@ -2,58 +2,153 @@
     dead_code,
     non_camel_case_types,
     non_snake_case,
+    unused_extern_crates,
     clippy::type_complexity
 )]
 #[rustfmt::skip]
+extern crate alloc;
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct MatchedExchangeMilliseconds(pub i64);
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct ConfigurationRevision(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct Path(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum SettingName {
+    PsycheRepository,
+    MindContext,
+    FieldContext,
+    RefreshProgram,
+    RecordsDirectory,
+    RolesFile,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum Readiness {
+    Awaiting(alloc::vec::Vec<SettingName>),
+    Ready,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Set {
-    MatchedExchangeBudget(MatchedExchangeMilliseconds),
+    PsycheRepository(Path),
+    MindContext(Path),
+    FieldContext(Path),
+    RefreshProgram(Path),
+    RecordsDirectory(Path),
+    RolesFile(core::option::Option<Path>),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub enum ConfigureRefusal {
-    InvalidBudget,
-    NativeLimit,
-    PublishFailed,
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct ConfigureRequest {
+    pub configuration_revision_option: core::option::Option<ConfigurationRevision>,
+    pub set: Set,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct ConfiguredState {
+    pub set: Set,
+    pub configuration_revision: ConfigurationRevision,
+    pub readiness: Readiness,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct CurrentConfiguration {
+    pub configuration_revision: ConfigurationRevision,
+    pub set_vector: alloc::vec::Vec<Set>,
+    pub readiness: Readiness,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct StaleRevision {
+    pub configuration_revision_option: core::option::Option<ConfigurationRevision>,
+    pub configuration_revision: ConfigurationRevision,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum ConfigurationRefusal {
+    StaleRevision(StaleRevision),
     Unavailable,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Input {
-    Configure(Set),
-    MatchedExchangeBudget,
+    Configure(ConfigureRequest),
+    Observe,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Output {
-    Configured(Set),
-    MatchedExchangeBudgetObserved(MatchedExchangeMilliseconds),
-    ConfigureRefused(ConfigureRefusal),
-    Unavailable,
-    InvalidRequest,
+    Configured(ConfiguredState),
+    Observed(CurrentConfiguration),
+    ConfigureRefused(ConfigurationRefusal),
 }
 #[rustfmt::skip]
 #[allow(clippy::result_large_err, clippy::ptr_arg, clippy::borrowed_box)]
 pub trait Answering {
-    fn configure(&self, set: &Set) -> std::result::Result<Set, Output>;
-    fn matched_exchange_budget(
+    fn configure(
         &self,
-    ) -> std::result::Result<MatchedExchangeMilliseconds, Output>;
+        configure_request: &ConfigureRequest,
+    ) -> core::result::Result<ConfiguredState, Output>;
+    fn observe(&self) -> core::result::Result<CurrentConfiguration, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
-    fn answer<Nexus: Answering>(&self, nexus: &Nexus) -> Output;
+    type Answer;
+    fn answer<Nexus: Answering>(&self, nexus: &Nexus) -> Self::Answer;
 }
 #[rustfmt::skip]
 impl Answerable for Input {
+    type Answer = Output;
     fn answer<Nexus: Answering>(&self, nexus: &Nexus) -> Output {
         match self {
             Input::Configure(carried) => {
@@ -61,13 +156,8 @@ impl Answerable for Input {
                     .configure(carried)
                     .map_or_else(|refusal| refusal, Output::Configured)
             }
-            Input::MatchedExchangeBudget => {
-                nexus
-                    .matched_exchange_budget()
-                    .map_or_else(
-                        |refusal| refusal,
-                        Output::MatchedExchangeBudgetObserved,
-                    )
+            Input::Observe => {
+                nexus.observe().map_or_else(|refusal| refusal, Output::Observed)
             }
         }
     }
