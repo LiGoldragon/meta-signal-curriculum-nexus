@@ -164,7 +164,7 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "meta-signal-curriculum-nexus"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -425,7 +425,7 @@ dependencies = [
 [[package]]
 name = "translator-contract"
 version = "0.2.0"
-source = "git+https://github.com/LiGoldragon/translator?rev=08f3f45b7ef51dc00270a028387ce01cc609e8c0#08f3f45b7ef51dc00270a028387ce01cc609e8c0"
+source = "git+https://github.com/LiGoldragon/translator?rev=86999b77d274d47d26775b1cc7ebfcffa5a3ac73#86999b77d274d47d26775b1cc7ebfcffa5a3ac73"
 dependencies = [
  "rkyv",
 ]

@@ -1,5 +1,12 @@
 # Upgrades
 
+## 0.2.1 — dependency revision
+
+The meta contract takes its translation traits from translator
+`86999b7`, the revision used by Curriculum 0.4.3. It needs no direct
+nexus dependency. The Ethos source, Signal greeting and archive layout
+are unchanged.
+
 ## 0.2.0 settings under a revision
 
 The contract is rebuilt on the codec every crate of Flow 58d9a7a takes: signal
