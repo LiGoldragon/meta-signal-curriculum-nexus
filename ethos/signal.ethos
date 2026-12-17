@@ -7,9 +7,13 @@ Signal
   ConfigureRefused.ConfigurationRefusal ]
 [ ConfigurationRevision.Integer
   Path.String
-  SettingName.[ PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory RolesFile ]
+  SettingName.[ PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory RolesFile FrontMatter ]
   Readiness.[ Awaiting.⟦ SettingName ⟧ Ready ]
-  Set.[ PsycheRepository.Path MindContext.Path FieldContext.Path RefreshProgram.Path RecordsDirectory.Path RolesFile.Option<Path> ]
+  Set.[ PsycheRepository.Path MindContext.Path FieldContext.Path RefreshProgram.Path RecordsDirectory.Path RolesFile.Option<Path> FrontMatter.⟦ FrontMatterRule ⟧ ]
+  FrontMatterRule.{ FrontMatterKey FrontMatterLines FrontMatterValue }
+  FrontMatterKey.String
+  FrontMatterLines.[ SingleLine Continued ]
+  FrontMatterValue.[ AnyValue OneOf.⟦ String ⟧ ]
   ConfigureRequest.{ Option<ConfigurationRevision> Set }
   ConfiguredState.{ Set ConfigurationRevision Readiness }
   CurrentConfiguration.{ ConfigurationRevision ⟦ Set ⟧ Readiness }

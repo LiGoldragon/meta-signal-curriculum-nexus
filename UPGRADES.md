@@ -1,5 +1,14 @@
 # Upgrades
 
+## 0.2.2 — authored front matter
+
+`FrontMatter` adds a setting for the startup renderer's ordered table of
+key, continuation and value rules. `Configure` replaces the whole table;
+`Observe` returns it. For example,
+`Configure.{ None FrontMatter.[ { description Continued AnyValue } ] }`
+sets a table that accepts just `description`, including continuation lines.
+The Meta Signal greeting changes; use the meta client built with the daemon.
+
 ## 0.2.1 — dependency revision
 
 The meta contract takes its translation traits from translator
