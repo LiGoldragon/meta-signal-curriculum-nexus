@@ -61,3 +61,10 @@ The new lane sets and observes Curriculum's settings under a revision:
 
 Callers move with Curriculum 0.4.0 and a Flow after 0.99, together: a 0.1.x
 frame must not be decoded as a 0.2.0 one.
+
+## 0.2.3
+
+Kinds is an additional required setting for Curriculum 0.4.9. Its rows
+hold the authored kind name, placement (System or Prompt) and projection
+(Skill or Never). Configure the table from Curriculum's reference data
+before expecting readiness. Existing settings keep their discriminants.

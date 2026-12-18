@@ -7,9 +7,13 @@ Signal
   ConfigureRefused.ConfigurationRefusal ]
 [ ConfigurationRevision.Integer
   Path.String
-  SettingName.[ PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory RolesFile FrontMatter ]
+  SettingName.[ PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory RolesFile FrontMatter Kinds ]
   Readiness.[ Awaiting.⟦ SettingName ⟧ Ready ]
-  Set.[ PsycheRepository.Path MindContext.Path FieldContext.Path RefreshProgram.Path RecordsDirectory.Path RolesFile.Option<Path> FrontMatter.⟦ FrontMatterRule ⟧ ]
+  Set.[ PsycheRepository.Path MindContext.Path FieldContext.Path RefreshProgram.Path RecordsDirectory.Path RolesFile.Option<Path> FrontMatter.⟦ FrontMatterRule ⟧ Kinds.⟦ KindDeclaration ⟧ ]
+  KindDeclaration.{ ModuleKind Placement Projection }
+  ModuleKind.String
+  Placement.[ System Prompt ]
+  Projection.[ Skill Never ]
   FrontMatterRule.{ FrontMatterKey FrontMatterLines FrontMatterValue }
   FrontMatterKey.String
   FrontMatterLines.[ SingleLine Continued ]
