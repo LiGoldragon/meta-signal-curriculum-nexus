@@ -7,16 +7,17 @@ Signal
   ConfigureRefused.ConfigurationRefusal ]
 [ ConfigurationRevision.Integer
   Path.String
-  SettingName.[ PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory RolesFile FrontMatter Kinds ]
+  SettingName.[ PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory RolesFile FrontMatter Kinds LegacyHarnessVisibility ]
   Readiness.[ Awaiting.⟦ SettingName ⟧ Ready ]
-  Set.[ PsycheRepository.Path MindContext.Path FieldContext.Path RefreshProgram.Path RecordsDirectory.Path RolesFile.Option<Path> FrontMatter.⟦ FrontMatterRule ⟧ Kinds.⟦ KindDeclaration ⟧ ]
+  Set.[ PsycheRepository.Path MindContext.Path FieldContext.Path RefreshProgram.Path RecordsDirectory.Path RolesFile.Option<Path> FrontMatter.⟦ FrontMatterRule ⟧ Kinds.⟦ KindDeclaration ⟧ LegacyHarnessVisibility.{ FrontMatterKey FrontMatterWord } ]
   KindDeclaration.{ ModuleKind Placement Projection }
   Placement.[ System Prompt ]
-  Projection.[ Skill Never ]
+  Projection.[ LegacyHarness Never ]
   FrontMatterRule.{ FrontMatterKey FrontMatterLines FrontMatterValue }
   FrontMatterKey.String
   FrontMatterLines.[ SingleLine Continued ]
   FrontMatterValue.[ AnyValue OneOf.⟦ String ⟧ ]
+  FrontMatterWord.String
   ConfigureRequest.{ Option<ConfigurationRevision> Set }
   ConfiguredState.{ Set ConfigurationRevision Readiness }
   CurrentConfiguration.{ ConfigurationRevision ⟦ Set ⟧ Readiness }

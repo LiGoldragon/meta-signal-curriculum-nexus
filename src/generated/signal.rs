@@ -36,6 +36,7 @@ pub enum SettingName {
     RolesFile,
     FrontMatter,
     Kinds,
+    LegacyHarnessVisibility,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -53,6 +54,16 @@ pub enum Readiness {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub struct LegacyHarnessVisibility_Data {
+    pub front_matter_key: FrontMatterKey,
+    pub front_matter_word: FrontMatterWord,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Set {
     PsycheRepository(Path),
     MindContext(Path),
@@ -62,6 +73,7 @@ pub enum Set {
     RolesFile(core::option::Option<Path>),
     FrontMatter(alloc::vec::Vec<FrontMatterRule>),
     Kinds(alloc::vec::Vec<KindDeclaration>),
+    LegacyHarnessVisibility(LegacyHarnessVisibility_Data),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -91,7 +103,7 @@ pub enum Placement {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Projection {
-    Skill,
+    LegacyHarness,
     Never,
 }
 #[rustfmt::skip]
@@ -132,6 +144,13 @@ pub enum FrontMatterValue {
     AnyValue,
     OneOf(alloc::vec::Vec<alloc::string::String>),
 }
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct FrontMatterWord(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
