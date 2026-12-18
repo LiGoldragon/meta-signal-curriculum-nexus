@@ -70,17 +70,10 @@ pub enum Set {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub struct KindDeclaration {
-    pub module_kind: ModuleKind,
+    pub module_kind: signal_curriculum_nexus::ModuleKind,
     pub placement: Placement,
     pub projection: Projection,
 }
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct ModuleKind(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(

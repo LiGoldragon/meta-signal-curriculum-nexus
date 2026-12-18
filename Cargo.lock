@@ -164,13 +164,14 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "meta-signal-curriculum-nexus"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "datom-codec",
  "ethos-zero",
  "protos",
  "rkyv",
  "signal",
+ "signal-curriculum-nexus",
  "translator",
  "translator-contract",
 ]
@@ -193,6 +194,21 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "nexus"
+version = "0.15.0"
+source = "git+https://github.com/LiGoldragon/nexus?rev=aaf194984f5132a55a599288bc042687cd6b708d#aaf194984f5132a55a599288bc042687cd6b708d"
+dependencies = [
+ "datom-codec",
+ "ethos-zero",
+ "futures-util",
+ "protos",
+ "rkyv",
+ "signal",
+ "thiserror",
+ "tokio",
 ]
 
 [[package]]
@@ -344,6 +360,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "signal-curriculum-nexus"
+version = "0.16.0"
+source = "git+https://github.com/LiGoldragon/signal-curriculum-nexus?rev=ef2f3ac613d1208bfbc685661f5ad6e8071c4b08#ef2f3ac613d1208bfbc685661f5ad6e8071c4b08"
+dependencies = [
+ "datom-codec",
+ "ethos-zero",
+ "nexus",
+ "protos",
+ "rkyv",
+ "signal",
+]
+
+[[package]]
 name = "simdutf8"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -411,6 +440,15 @@ name = "tinyvec_macros"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
+
+[[package]]
+name = "tokio"
+version = "1.54.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
+dependencies = [
+ "pin-project-lite",
+]
 
 [[package]]
 name = "translator"
