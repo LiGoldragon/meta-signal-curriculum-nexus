@@ -1,5 +1,12 @@
 # Upgrades
 
+## 0.2.8 — historical Matrix compatibility
+
+This documentation correction does not change the Meta greeting or
+archive. The number 0.2.6 was used for both `c62b4dc1` (typed edition
+values) and `bfc57ce8` (release-order documentation). The separate
+0.2.7 edition lookup candidate is not part of this main-line revision.
+
 ## 0.2.6 — typed edition values
 
 `FrontMatterValue.Edition` is a value rule for the configuration's
@@ -22,9 +29,11 @@ LegacyHarnessVisibility is a further required setting,
 `LegacyHarnessVisibility.{ <FrontMatterKey> <FrontMatterWord> }`: the
 front matter key and the word in it that let a module of a
 LegacyHarness kind appear as a skill to the legacy harnesses. Curriculum's
-reference is `{ visibility legacy-harness }`. Configure both from Curriculum's
-reference data before expecting readiness. Existing settings keep their
-discriminants.
+reference is `{ visibility legacy-harness }`. Set both in a new deployment
+before expecting readiness. Existing variants retain their discriminants,
+but the archived `Set` is larger than in Meta 0.2.2. A Curriculum 0.4.8
+Matrix cannot be opened directly by Curriculum 0.4.11; Configure is not
+an upgrade path for that store.
 
 ## 0.2.4 — unreleased
 
