@@ -6,8 +6,8 @@
 pub mod generated;
 pub use generated::signal::*;
 
-/// The contract's authored Ethos, whose digest both ends of a connection
-/// greet with.
+/// The contract's authored Ethos. Both ends of a connection greet with
+/// `Input`'s digest composed with `Output`'s, `<Input as Greeting>::GREETING`.
 pub const ETHOS: &str = include_str!("../ethos/signal.ethos");
 
 /// The translator carries each call to the Nexus as it was read: the
