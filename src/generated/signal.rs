@@ -20,7 +20,18 @@ pub struct ConfigurationRevision(pub i64);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Path(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Path {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -78,7 +89,18 @@ pub struct FrontMatterRule {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct FrontMatterKey(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for FrontMatterKey {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -201,4 +223,153 @@ impl Answerable for Input {
             }
         }
     }
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ConfigurationRevision {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(3087865628204004785i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Path {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4222332888364356350i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for SettingName {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4347908024654590384i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Readiness {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(8022227499757238547i64),
+        &[<SettingName as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Set {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4335768028838285951i64),
+        &[
+            <Path as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Path as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Path as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Path as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Path as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Path as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FrontMatterRule as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FrontMatterRule {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4623200608503702721i64),
+        &[
+            <FrontMatterKey as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FrontMatterLines as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FrontMatterValue as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FrontMatterKey {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-6387866494613402568i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FrontMatterLines {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-855591440882700780i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FrontMatterValue {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(7004845296028712209i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ConfigureRequest {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(5004208001469663117i64),
+        &[
+            <ConfigurationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Set as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ConfiguredState {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(6884766048213800034i64),
+        &[
+            <Set as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ConfigurationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Readiness as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for CurrentConfiguration {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(4027610825069315127i64),
+        &[
+            <ConfigurationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Set as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Readiness as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for StaleRevision {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2678854437944127335i64),
+        &[
+            <ConfigurationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ConfigurationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ConfigurationRefusal {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3151471495198173938i64),
+        &[<StaleRevision as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Input {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(6504885778027073193i64),
+        &[<ConfigureRequest as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = ::signal::Handshake::composed(
+        <Input as ::signal::Contracted>::CONTRACT_DIGEST,
+        &[<Output as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Output {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-1407634330494297591i64),
+        &[
+            <ConfiguredState as ::signal::Contracted>::CONTRACT_DIGEST,
+            <CurrentConfiguration as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ConfigurationRefusal as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
 }
