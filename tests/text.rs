@@ -9,6 +9,7 @@ use meta_signal_curriculum_nexus::{
     Input, Output, Path, Readiness, Set, SettingName, StaleRevision,
 };
 use protos::{Protosizable, ReaderBudget, Textualizable};
+use signal_curriculum_nexus::BranchName;
 
 fn budget() -> Budget {
     Budget {
@@ -118,4 +119,31 @@ fn an_answer_is_written_as_text_and_read_back() {
         let written = output.datomize(vec![]).protosize().textualize();
         assert_eq!(read_output(&written), output);
     }
+}
+
+#[test]
+fn the_main_branch_is_one_typed_setting() {
+    let set = Set::EditionMainBranch(BranchName("Project default".into()));
+    let input = Input::Configure(ConfigureRequest {
+        configuration_revision_option: None,
+        set: set.clone(),
+    });
+    assert_eq!(
+        read_input("Configure.{ None EditionMainBranch.«Project default» }"),
+        input
+    );
+    assert_eq!(
+        read_input(&input.datomize(vec![]).protosize().textualize()),
+        input
+    );
+
+    let observed = read_output("Observed.{ 1 [ EditionMainBranch.«Project default» ] Ready }");
+    assert_eq!(
+        observed,
+        Output::Observed(CurrentConfiguration {
+            configuration_revision: ConfigurationRevision(1),
+            set_vector: vec![set],
+            readiness: Readiness::Ready,
+        })
+    );
 }

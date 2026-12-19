@@ -37,6 +37,7 @@ pub enum SettingName {
     FrontMatter,
     Kinds,
     LegacyHarnessVisibility,
+    EditionMainBranch,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -74,6 +75,7 @@ pub enum Set {
     FrontMatter(alloc::vec::Vec<FrontMatterRule>),
     Kinds(alloc::vec::Vec<KindDeclaration>),
     LegacyHarnessVisibility(LegacyHarnessVisibility_Data),
+    EditionMainBranch(signal_curriculum_nexus::BranchName),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]

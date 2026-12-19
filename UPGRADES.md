@@ -1,5 +1,13 @@
 # Upgrades
 
+## 0.2.7 — the configured Main branch for edition lookup
+
+`EditionMainBranch` holds the ordinary Signal's `BranchName`. It is
+appended to `SettingName` and `Set`, leaving the existing discriminants
+unchanged. Set it with `Configure.{ None EditionMainBranch.Main }`.
+The changed Meta greeting requires the matching Meta client and daemon;
+this candidate takes ordinary Signal 0.18.0.
+
 ## 0.2.6 — typed edition values
 
 `FrontMatterValue.Edition` is a value rule for the configuration's

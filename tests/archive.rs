@@ -6,6 +6,7 @@ use meta_signal_curriculum_nexus::{
     CurrentConfiguration, FrontMatterKey, FrontMatterLines, FrontMatterRule, FrontMatterValue,
     Input, Output, Path, Readiness, Set, SettingName, StaleRevision,
 };
+use signal_curriculum_nexus::BranchName;
 
 fn path(text: &str) -> Path {
     Path(text.into())
@@ -25,6 +26,7 @@ fn sets() -> Vec<Set> {
             front_matter_lines: FrontMatterLines::SingleLine,
             front_matter_value: FrontMatterValue::Edition,
         }]),
+        Set::EditionMainBranch(BranchName("Main".into())),
     ]
 }
 
@@ -59,6 +61,7 @@ fn readinesses() -> Vec<Readiness> {
             SettingName::RecordsDirectory,
         ]),
         Readiness::Awaiting(vec![SettingName::RolesFile]),
+        Readiness::Awaiting(vec![SettingName::EditionMainBranch]),
     ]
 }
 

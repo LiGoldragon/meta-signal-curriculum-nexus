@@ -1,5 +1,5 @@
 Signal
-[ :signal_curriculum_nexus:[ ModuleKind ] ]
+[ :signal_curriculum_nexus:[ ModuleKind BranchName ] ]
 [ Configure.ConfigureRequest
   Observe ]
 [ Configured.ConfiguredState
@@ -7,9 +7,9 @@ Signal
   ConfigureRefused.ConfigurationRefusal ]
 [ ConfigurationRevision.Integer
   Path.String
-  SettingName.[ PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory RolesFile FrontMatter Kinds LegacyHarnessVisibility ]
+  SettingName.[ PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory RolesFile FrontMatter Kinds LegacyHarnessVisibility EditionMainBranch ]
   Readiness.[ Awaiting.⟦ SettingName ⟧ Ready ]
-  Set.[ PsycheRepository.Path MindContext.Path FieldContext.Path RefreshProgram.Path RecordsDirectory.Path RolesFile.Option<Path> FrontMatter.⟦ FrontMatterRule ⟧ Kinds.⟦ KindDeclaration ⟧ LegacyHarnessVisibility.{ FrontMatterKey FrontMatterWord } ]
+  Set.[ PsycheRepository.Path MindContext.Path FieldContext.Path RefreshProgram.Path RecordsDirectory.Path RolesFile.Option<Path> FrontMatter.⟦ FrontMatterRule ⟧ Kinds.⟦ KindDeclaration ⟧ LegacyHarnessVisibility.{ FrontMatterKey FrontMatterWord } EditionMainBranch.BranchName ]
   KindDeclaration.{ ModuleKind Placement Projection }
   Placement.[ System Prompt ]
   Projection.[ LegacyHarness Never ]
