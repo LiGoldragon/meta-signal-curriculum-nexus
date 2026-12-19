@@ -143,6 +143,7 @@ pub enum FrontMatterLines {
 pub enum FrontMatterValue {
     AnyValue,
     OneOf(alloc::vec::Vec<alloc::string::String>),
+    Edition,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

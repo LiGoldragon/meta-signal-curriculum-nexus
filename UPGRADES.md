@@ -1,5 +1,13 @@
 # Upgrades
 
+## 0.2.6 — typed edition values
+
+`FrontMatterValue.Edition` is a value rule for the configuration's
+`{ edition SingleLine Edition }` row. It is appended after `AnyValue` and
+`OneOf`; neither of their archive discriminants or payloads changes. The
+Meta Signal greeting changes; use the Meta client built with the daemon.
+The ordinary Curriculum Signal is unchanged.
+
 ## 0.2.2 — authored front matter
 
 `FrontMatter` adds a setting for the startup renderer's ordered table of

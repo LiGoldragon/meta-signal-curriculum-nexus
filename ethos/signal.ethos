@@ -16,7 +16,7 @@ Signal
   FrontMatterRule.{ FrontMatterKey FrontMatterLines FrontMatterValue }
   FrontMatterKey.String
   FrontMatterLines.[ SingleLine Continued ]
-  FrontMatterValue.[ AnyValue OneOf.⟦ String ⟧ ]
+  FrontMatterValue.[ AnyValue OneOf.⟦ String ⟧ Edition ]
   FrontMatterWord.String
   ConfigureRequest.{ Option<ConfigurationRevision> Set }
   ConfiguredState.{ Set ConfigurationRevision Readiness }

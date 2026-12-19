@@ -5,7 +5,8 @@
 use datom_codec::{Actualizing, Budget, Datomizable, Potential};
 use meta_signal_curriculum_nexus::{
     ConfigurationRefusal, ConfigurationRevision, ConfigureRequest, ConfiguredState,
-    CurrentConfiguration, Input, Output, Path, Readiness, Set, SettingName, StaleRevision,
+    CurrentConfiguration, FrontMatterKey, FrontMatterLines, FrontMatterRule, FrontMatterValue,
+    Input, Output, Path, Readiness, Set, SettingName, StaleRevision,
 };
 use protos::{Protosizable, ReaderBudget, Textualizable};
 
@@ -66,6 +67,26 @@ fn a_conditional_configure_and_a_cleared_roles_file_read_and_write_back() {
         let written = input.datomize(vec![]).protosize().textualize();
         assert_eq!(read_input(&written), input);
     }
+}
+
+#[test]
+fn a_front_matter_rule_can_require_a_typed_edition() {
+    let input = Input::Configure(ConfigureRequest {
+        configuration_revision_option: Some(ConfigurationRevision(4)),
+        set: Set::FrontMatter(vec![FrontMatterRule {
+            front_matter_key: FrontMatterKey("edition".into()),
+            front_matter_lines: FrontMatterLines::SingleLine,
+            front_matter_value: FrontMatterValue::Edition,
+        }]),
+    });
+    assert_eq!(
+        read_input("Configure.{ Some.4 FrontMatter.[ { edition SingleLine Edition } ] }"),
+        input
+    );
+    assert_eq!(
+        read_input(&input.datomize(vec![]).protosize().textualize()),
+        input
+    );
 }
 
 #[test]

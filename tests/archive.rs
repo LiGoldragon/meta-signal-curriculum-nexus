@@ -3,7 +3,8 @@
 
 use meta_signal_curriculum_nexus::{
     ConfigurationRefusal, ConfigurationRevision, ConfigureRequest, ConfiguredState,
-    CurrentConfiguration, Input, Output, Path, Readiness, Set, SettingName, StaleRevision,
+    CurrentConfiguration, FrontMatterKey, FrontMatterLines, FrontMatterRule, FrontMatterValue,
+    Input, Output, Path, Readiness, Set, SettingName, StaleRevision,
 };
 
 fn path(text: &str) -> Path {
@@ -19,6 +20,11 @@ fn sets() -> Vec<Set> {
         Set::RecordsDirectory(path("/records")),
         Set::RolesFile(Some(path("/roles"))),
         Set::RolesFile(None),
+        Set::FrontMatter(vec![FrontMatterRule {
+            front_matter_key: FrontMatterKey("edition".into()),
+            front_matter_lines: FrontMatterLines::SingleLine,
+            front_matter_value: FrontMatterValue::Edition,
+        }]),
     ]
 }
 
