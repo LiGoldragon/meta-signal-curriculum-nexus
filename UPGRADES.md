@@ -1,10 +1,12 @@
 # Upgrades
 
-## Superseded: do not pin this branch's tip
+## 0.3.1 — this line is superseded: pin `notion-emission-digest-3cah`
 
-This branch, `notion-emission-digest`, ends at 0.3.0 (`a750630`), the repin of the contract's main line. **It is superseded, and no consumer should pin it.** Curriculum and Flow are on the 3cah line, from the unmerged branch `3cah-0c7a93`. That line's repin is on branch **`notion-emission-digest-3cah`**: 0.4.0 (`1010e81`), then 0.4.1 (`f3d4e4a`). Pin that branch.
+**The line this branch carries, the repin of the contract's main line, is superseded, and no consumer should pin it.** Curriculum and Flow are on the 3cah line, from the unmerged branch `3cah-0c7a93`. That line's repin is on the branch **`notion-emission-digest-3cah`**. Pin that branch.
 
-Curriculum does not build against this tip. It lacks the `Kinds`, `Placement`, `Projection` and `LegacyHarnessVisibility` that Curriculum's `src/configuration.rs` uses. The 3cah line greets with 5648657340005355777.
+Curriculum does not build against this line. It lacks the `Kinds`, `Placement`, `Projection` and `LegacyHarnessVisibility` that Curriculum's `src/configuration.rs` uses. The 3cah line greets with 5648657340005355777.
+
+This release changes nothing but this note. It is numbered because every change to a source is a new version.
 
 ## 0.3.0 — on Signal 18.0.0 and Ethos Zero 52.0.1
 
