@@ -1,5 +1,37 @@
 # Upgrades
 
+## 0.4.0 — the 3cah line on Signal 18.0.0 (S18) and Ethos Zero 52.0.1 (E)
+
+This is the 3cah line (branch `3cah-0c7a93`: the ModuleKind names in signal
+meta, the legacy harness visibility) repinned on E and S18. The main-line
+0.3.0 (`a750630`) is superseded by this release and should not be pinned;
+take 0.4.0.
+
+The contract takes signal 18.0.0 (1ba7c85), signal-curriculum-nexus 0.17.0
+(2ef81e6, for `ModuleKind`; it is on the same S18 line), translator 0.14.0 (6c878ba)
+as `shared-translator`, translator-contract 0.7.0 (ff0629a), datom-codec
+0.41.0 (f95ddde) and the generator ethos-zero 52.0.1 (ffd49c2); protos stays
+at 0.37.0 (e1d7e966). `src/generated/signal.rs` is regenerated at ethos-zero
+52.0.1 from this line's own `ethos/signal.ethos`: every generated type now
+bears `::signal::Contracted`, and `Input` bears `::signal::Greeting`.
+
+- **Breaking, on the wire:** the Meta Signal greeting changes,
+  `-503671026765914889` (0.2.5 on this line, Signal 13) to
+  `5648657340005355777` (this release). Use the meta client built with the
+  daemon.
+- **Breaking, in Rust:** the hand-written `impl signal::Contracted for Input`
+  is gone, since the generated impl replaces it; so are
+  `Input::CONTRACT_SOURCE` and `Input::contract_digest()`. The greeting is
+  `<Input as signal::Greeting>::GREETING`, and the authored source is still
+  `ETHOS`. `Input` and `Output` each bear their own `CONTRACT_DIGEST`.
+- `build.rs` compares `generated.rust`, which ethos-zero's `generate()` returns
+  since 41.
+- No type changes shape; the archive layout is unchanged.
+
+To upgrade: repin this contract with signal 18.0.0, signal-curriculum-nexus
+0.17.0 and translator 6c878ba / ff0629a together, read the greeting through
+`Greeting`, and take the daemon and its meta client from this release.
+
 ## 0.2.2 — authored front matter
 
 `FrontMatter` adds a setting for the startup renderer's ordered table of
