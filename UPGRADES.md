@@ -8,6 +8,32 @@
 Meta Signal greeting changes; use the Meta client built with the daemon.
 The ordinary Curriculum Signal is unchanged.
 
+## 0.2.5 — the kind table and the legacy harness visibility
+
+Kinds is an additional required setting for Curriculum 0.4.11. Its rows
+hold the authored kind name, placement (System or Prompt) and projection
+(LegacyHarness or Never): LegacyHarness lets a module whose front matter
+visibility is legacy-harness appear as a skill to the legacy harnesses,
+and leaves the word Skill to the Skill kind alone. A row's name is
+signal-curriculum-nexus 0.16.0's `ModuleKind`, imported, so the kind a
+row names and the kind a module identity carries are one type.
+
+LegacyHarnessVisibility is a further required setting,
+`LegacyHarnessVisibility.{ <FrontMatterKey> <FrontMatterWord> }`: the
+front matter key and the word in it that let a module of a
+LegacyHarness kind appear as a skill to the legacy harnesses. Curriculum's
+reference is `{ visibility legacy-harness }`. Configure both from Curriculum's
+reference data before expecting readiness. Existing settings keep their
+discriminants.
+
+## 0.2.4 — unreleased
+
+Used Signal's `ModuleKind` and named the projection `Skill`. Replaced by 0.2.5.
+
+## 0.2.3 — unreleased
+
+Branch `3cah-0c7a93` held its own `ModuleKind` for configured kinds.
+
 ## 0.2.2 — authored front matter
 
 `FrontMatter` adds a setting for the startup renderer's ordered table of
@@ -24,7 +50,7 @@ The meta contract takes its translation traits from translator
 nexus dependency. The Ethos source, Signal greeting and archive layout
 are unchanged.
 
-## 0.2.0 settings under a revision
+## 0.2.0 — settings under a revision
 
 The contract is rebuilt on the codec every crate of Flow 58d9a7a takes: signal
 13.0.0 (5864ab82), datom-codec 0.40.0 (740e59ca), protos 0.37.0 (e1d7e966)
@@ -69,24 +95,3 @@ The new lane sets and observes Curriculum's settings under a revision:
 
 Callers move with Curriculum 0.4.0 and a Flow after 0.99, together: a 0.1.x
 frame must not be decoded as a 0.2.0 one.
-
-## 0.2.5: the kind table and the legacy harness visibility
-
-Kinds is an additional required setting for Curriculum 0.4.11. Its rows
-hold the authored kind name, placement (System or Prompt) and projection
-(LegacyHarness or Never): LegacyHarness lets a module whose front matter
-visibility is legacy-harness appear as a skill to the legacy harnesses,
-and leaves the word Skill to the Skill kind alone. A row's name is
-signal-curriculum-nexus 0.16.0's `ModuleKind`, imported, so the kind a
-row names and the kind a module identity carries are one type.
-
-LegacyHarnessVisibility is a further required setting,
-`LegacyHarnessVisibility.{ <FrontMatterKey> <FrontMatterWord> }`: the
-front matter key and the word in it that let a module of a
-LegacyHarness kind appear as a skill to the legacy harnesses. Curriculum's
-reference is `{ visibility legacy-harness }`. Configure both from Curriculum's
-reference data before expecting readiness. Existing settings keep their
-discriminants.
-
-The 0.2.3 build of branch 3cah-0c7a93 held its own copy of `ModuleKind`,
-and 0.2.4 named the projection Skill; neither was released.
