@@ -576,7 +576,7 @@ rec {
       };
       "meta-signal-curriculum-nexus" = rec {
         crateName = "meta-signal-curriculum-nexus";
-        version = "0.2.7";
+        version = "0.2.9";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "meta_signal_curriculum_nexus";
@@ -1276,13 +1276,13 @@ rec {
       };
       "signal-curriculum-nexus" = rec {
         crateName = "signal-curriculum-nexus";
-        version = "0.18.0";
+        version = "0.19.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-curriculum-nexus";
-          rev = "73f25b5473a0fc70b9fa14233b9360db02e318cd";
-          sha256 = "1cvkq1qnqdv1yri935yv87nxpwm0kr4snvq5805c20y601msilnv";
+          rev = "b7f2339132b6da6b06ded5664b3864e288427e1a";
+          sha256 = "1l37ynl95fx37gncgzmrrk92x529198lg35k3z2c9hfx4lfmw4jf";
         };
         libName = "signal_curriculum_nexus";
         dependencies = [

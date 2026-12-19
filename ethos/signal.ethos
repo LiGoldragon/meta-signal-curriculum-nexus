@@ -22,4 +22,4 @@ Signal
   ConfiguredState.{ Set ConfigurationRevision Readiness }
   CurrentConfiguration.{ ConfigurationRevision ⟦ Set ⟧ Readiness }
   StaleRevision.{ Option<ConfigurationRevision> ConfigurationRevision }
-  ConfigurationRefusal.[ StaleRevision Unavailable ] ]
+  ConfigurationRefusal.[ StaleRevision Unavailable InvalidEditionMainBranch.BranchName ] ]

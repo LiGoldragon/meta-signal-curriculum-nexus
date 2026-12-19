@@ -123,13 +123,13 @@ fn an_answer_is_written_as_text_and_read_back() {
 
 #[test]
 fn the_main_branch_is_one_typed_setting() {
-    let set = Set::EditionMainBranch(BranchName("Project default".into()));
+    let set = Set::EditionMainBranch(BranchName("Trunk".into()));
     let input = Input::Configure(ConfigureRequest {
         configuration_revision_option: None,
         set: set.clone(),
     });
     assert_eq!(
-        read_input("Configure.{ None EditionMainBranch.«Project default» }"),
+        read_input("Configure.{ None EditionMainBranch.Trunk }"),
         input
     );
     assert_eq!(
@@ -137,7 +137,7 @@ fn the_main_branch_is_one_typed_setting() {
         input
     );
 
-    let observed = read_output("Observed.{ 1 [ EditionMainBranch.«Project default» ] Ready }");
+    let observed = read_output("Observed.{ 1 [ EditionMainBranch.Trunk ] Ready }");
     assert_eq!(
         observed,
         Output::Observed(CurrentConfiguration {
@@ -145,5 +145,11 @@ fn the_main_branch_is_one_typed_setting() {
             set_vector: vec![set],
             readiness: Readiness::Ready,
         })
+    );
+    assert_eq!(
+        read_output("ConfigureRefused.InvalidEditionMainBranch.«Project default»"),
+        Output::ConfigureRefused(ConfigurationRefusal::InvalidEditionMainBranch(BranchName(
+            "Project default".into(),
+        ))),
     );
 }

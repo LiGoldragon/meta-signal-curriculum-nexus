@@ -1,5 +1,12 @@
 # Upgrades
 
+## 0.2.9 — reject a Main-branch value an edition cannot name
+
+`ConfigureRefused.InvalidEditionMainBranch` carries the proposed name.
+The configured value uses the same bare-name rule as an authored edition.
+This changes the greeting and the Configure refusal, not the stored
+`Set` or Matrix format. Match it with ordinary Signal 0.19.0.
+
 ## 0.2.7 — the configured Main branch for edition lookup
 
 `EditionMainBranch` holds the ordinary Signal's `BranchName`. It is

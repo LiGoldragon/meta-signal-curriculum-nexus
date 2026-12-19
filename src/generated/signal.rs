@@ -205,6 +205,7 @@ pub struct StaleRevision {
 pub enum ConfigurationRefusal {
     StaleRevision(StaleRevision),
     Unavailable,
+    InvalidEditionMainBranch(signal_curriculum_nexus::BranchName),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
