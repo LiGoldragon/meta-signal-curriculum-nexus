@@ -1,5 +1,12 @@
 # Upgrades
 
+## 0.2.10 — ordinary Signal 0.20.0
+
+Use this Meta release with ordinary Signal 0.20.0. Only the ordinary
+greeting changes; the Meta Ethos, setting archives and Matrix format
+are unchanged. A missing Main branch is reported as
+`Awaiting.[ EditionMainBranch ]` in the configuration's readiness.
+
 ## 0.2.9 — reject a Main-branch value an edition cannot name
 
 `ConfigureRefused.InvalidEditionMainBranch` carries the proposed name.
