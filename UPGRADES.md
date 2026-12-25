@@ -104,3 +104,10 @@ The new lane sets and observes Curriculum's settings under a revision:
 
 Callers move with Curriculum 0.4.0 and a Flow after 0.99, together: a 0.1.x
 frame must not be decoded as a 0.2.0 one.
+
+## 0.5.0 — meta Signal at the Flow turnover
+
+Adopts Signal 20 and the matched ordinary Curriculum 0.22.0. The owner
+configuration remains the same; the meta greeting follows the composed
+ordinary contract. Deploy the pair and all clients together, at turnover.
+Spaceless paths that need no delimiter are bare.

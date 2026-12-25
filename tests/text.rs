@@ -33,7 +33,7 @@ fn read_output(text: &str) -> Output {
 
 #[test]
 fn an_unconditional_configure_is_read_from_its_text_and_written_back() {
-    let text = "Configure.{ None PsycheRepository.«/p» }";
+    let text = "Configure.{ None PsycheRepository./p }";
     let input = Input::Configure(ConfigureRequest {
         configuration_revision_option: None,
         set: Set::PsycheRepository(Path("/p".into())),
@@ -55,7 +55,7 @@ fn a_conditional_configure_and_a_cleared_roles_file_read_and_write_back() {
             }),
         ),
         (
-            "Configure.{ None RolesFile.Some.«/roles» }",
+            "Configure.{ None RolesFile.Some./roles }",
             Input::Configure(ConfigureRequest {
                 configuration_revision_option: None,
                 set: Set::RolesFile(Some(Path("/roles".into()))),

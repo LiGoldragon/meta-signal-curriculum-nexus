@@ -1,10 +1,10 @@
-//! The contract greets with its own authored Ethos.
-
-use meta_signal_curriculum_nexus::{ETHOS, Input};
-use signal::Contracted;
+//! The meta input greets with the generated contract digest.
+use meta_signal_curriculum_nexus::{DIGEST, ETHOS, Input};
+use signal::{Contracted, Greeting};
 
 #[test]
-fn the_input_is_contracted_by_the_authored_ethos() {
-    assert_eq!(Input::CONTRACT_SOURCE, ETHOS);
+fn the_greeting_names_the_generated_meta_contract() {
+    assert_eq!(Input::CONTRACT_DIGEST, DIGEST);
+    assert_eq!(Input::GREETING, DIGEST);
     assert_eq!(ETHOS, include_str!("../ethos/signal.ethos"));
 }
