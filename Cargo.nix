@@ -1293,8 +1293,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-curriculum-nexus";
-          rev = "12e7cd0e5730884ee99b182d15523493258e6a6c";
-          sha256 = "13lfqz259vy6khi7rxy8b4ypzd2b1n5vpxzy77qg2jzk92vng6l7";
+          rev = "9b08fb6c0f2539988a5cd83507d1cbc8a1c5d506";
+          sha256 = "1lqk7gqkgmxxb73xv9yx00g49sl0n2yn3xxy61lk5ysrs0brh8vy";
         };
         libName = "signal_curriculum_nexus";
         dependencies = [
@@ -1325,6 +1325,11 @@ rec {
             name = "signal";
             packageId = "signal";
           }
+          {
+            name = "translator-contract";
+            packageId = "translator-contract";
+            usesDefaultFeatures = false;
+          }
         ];
         buildDependencies = [
           {
@@ -1333,8 +1338,8 @@ rec {
           }
         ];
         features = {
-          "datom" = [ "dep:datom-codec" "dep:protos" "signal/datom" "nexus/datom" ];
-          "translating" = [ "dep:translator-contract" "dep:shared-translator" ];
+          "datom" = [ "dep:datom-codec" "dep:protos" "signal/datom" "nexus/datom" "translator-contract/datom" ];
+          "translating" = [ "dep:shared-translator" ];
         };
         resolvedDefaultFeatures = [ "datom" ];
       };
@@ -1603,9 +1608,19 @@ rec {
         libName = "translator_contract";
         dependencies = [
           {
+            name = "datom-codec";
+            packageId = "datom-codec";
+            optional = true;
+          }
+          {
             name = "nexus";
             packageId = "nexus";
             usesDefaultFeatures = false;
+          }
+          {
+            name = "protos";
+            packageId = "protos";
+            optional = true;
           }
           {
             name = "rkyv";
@@ -1623,6 +1638,7 @@ rec {
           "datom" = [ "dep:datom-codec" "dep:protos" ];
           "process" = [ "dep:nix" "dep:rustix" ];
         };
+        resolvedDefaultFeatures = [ "datom" ];
       };
       "unicode-ident" = rec {
         crateName = "unicode-ident";

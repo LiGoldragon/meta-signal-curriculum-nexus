@@ -20,7 +20,7 @@ signal = { git = "https://github.com/LiGoldragon/signal", rev = "96e32521f36ea84
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b", features = ["rkyv"], optional = true }
 protos = { git = "https://github.com/LiGoldragon/protos", rev = "ad0264ba8929758e43fd0be1cf2d79a893326d4a", features = ["rkyv"], optional = true }
 # The ordinary contract's ModuleKind, the name a kind row holds.
-signal-curriculum-nexus = { git = "https://github.com/LiGoldragon/signal-curriculum-nexus", rev = "12e7cd0e5730884ee99b182d15523493258e6a6c", default-features = false }
+signal-curriculum-nexus = { git = "https://github.com/LiGoldragon/signal-curriculum-nexus", rev = "9b08fb6c0f2539988a5cd83507d1cbc8a1c5d506", default-features = false }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 translator-contract = { git = "https://github.com/LiGoldragon/translator", rev = "b12f2e732ad79e92bcd8b08c7f794869d2b6557d", default-features = false, optional = true }
 shared-translator = { package = "translator", git = "https://github.com/LiGoldragon/translator", rev = "a14353a7a592263e852d9ad4f0af588da82e9b62", default-features = false, optional = true }
