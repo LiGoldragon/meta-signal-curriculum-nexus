@@ -1,5 +1,14 @@
 # Upgrades
 
+## 0.6.0 — the language Ethos is named Logos
+
+The language Ethos is named Logos. The generation is checked with Logos
+Zero 55.0.0 (`750804a`), and `ethos/signal.ethos` is now
+`logos/signal.logos`. One public Rust name changes: the constant `ETHOS`,
+the authored text of the contract, is `LOGOS`. Generated Rust, archive
+layout, greeting and digest are unchanged. A crate that names `ETHOS`
+renames it when it repins.
+
 ## 0.2.8 — historical Matrix compatibility
 
 This documentation correction does not change the Meta greeting or

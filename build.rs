@@ -1,11 +1,11 @@
-//! The wire contract is generated from ethos/signal.ethos by ethos-zero; the
+//! The wire contract is generated from logos/signal.logos by logos-zero; the
 //! committed src/generated/signal.rs must equal fresh generation.
 
-use ethos_zero::{Actualizing, File, Generating, Potential};
+use logos_zero::{Actualizing, File, Generating, Potential};
 
 fn main() {
     let root = std::path::PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").expect("manifest"));
-    let source_path = "ethos/signal.ethos";
+    let source_path = "logos/signal.logos";
     let generated_path = "src/generated/signal.rs";
     println!("cargo:rerun-if-changed={source_path}");
     println!("cargo:rerun-if-changed={generated_path}");
