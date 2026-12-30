@@ -1,5 +1,11 @@
 # Upgrades
 
+## 0.6.2 — Meta paired with the Hermes target contract
+
+Pin the ordinary Curriculum contract that appends Hermes to the startup target.
+The Meta greeting incorporates that ordinary digest; use matching clients.
+The Meta Logos source, generated Rust and configuration formats are unchanged.
+
 ## meta-signal-curriculum-nexus 0.6.1 — Nexus 0.21.1 and Translator child crates
 
 Pin the revised ordinary Curriculum contract and the matching Translator
